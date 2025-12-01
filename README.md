@@ -1,59 +1,86 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏭 Fleet Management System (Employee Service Vehicle Request System)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](YOUR_LICENSE_URL_HERE)
+[![Build Status](https://img.shields.io/badge/Status-Active-brightgreen)](YOUR_CI_STATUS_URL_HERE)
 
-## About Laravel
+## 💡 What It Does (The Elevator Pitch)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This system helps the Quality Assurance (QA) team **initiate and log daily checks** before production runs. It digitizes the pre-production checklist process, ensuring consistency, accountability, and a full audit trail for all daily quality controls.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🚀 Quick Start (Installation Steps)
 
-## Learning Laravel
+Follow these steps to get the project running locally for development:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. **Clone the Repository**
+```bash
+git clone https://github.com/nvtid-org/FAI-system-mfg-new.git
+cd FAI-SYSTEM-MFG`
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. **Install Dependencies:**
+```bash
+#  Install PHP Dependencies
+composer install
+```
 
-## Laravel Sponsors
+3. **Setup Environment & Database:**
+```bash
+# Create the environment file
+cp .env.example .env
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# Generate Application Key
+php artisan key:generate
 
-### Premium Partners
+# IMPORTANT: Update .env with your MS SQL Server details.
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+4. **Run Development Server:**
+```bash
+# Run the Laravel backend server
+php artisan serve
+```
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## ⚙️ Tech Stack
 
-## Code of Conduct
+This project uses the following technology stack:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+* **Backend Framework:** Laravel (v12.26.4)
+* **Language:** PHP (v8.3.9)
+* **Database:** Microsoft SQL Server
+* **Frontend:** Blade Template
+* **Package Manager:** Composer (v2.8.3)
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🧑‍💻 Essential Commands
 
-## License
+These are the primary commands for development and maintenance:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+* **Run Migrations:**
+    ```bash
+    php artisan migrate
+    ```
+* **Clear Cache/Views:**
+    ```bash
+    php artisan optimize:clear
+    ```
+* **Run Tests:**
+    ```bash
+    # Example: If you have tests set up
+    php artisan test
+    ```
+
+---
+
+## 📚 Detailed Documentation & Resources
+
+For detailed information, code structure, and development guidelines, please refer to the documentation in the **[/docs](docs)**:
+
+* **[Full User Guide](docs/tutorials/user_guide.md):** Detailed instructions on how to use the daily check features.
+* **[API & CLI Reference](docs/reference/cli.md):** A complete list of all commands, controllers, and endpoints.
+* **[Architecture & Code Structure](docs/concepts/architecture_overview.md):** Details on the `app/Http/Controllers` structure and file logic.
+* **[Project Management & Log (Notion)](https://www.notion.so/FAI-Management-System-2a86b4a32fc980a3bfcee5aee1af7f21?source=copy_link)**
