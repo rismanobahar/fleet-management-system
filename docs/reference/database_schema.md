@@ -1,8 +1,16 @@
+#### 3. `docs/reference/database_schema.md`
+**Purpose:** Since you are using **Microsoft SQL Server**, specific column types and relationships are strict. Document them here.
+
+# 🗄️ Database Schema
+
+Here is the structure of the Fleet Management System database.
+
+```mermaid
 erDiagram
-    USERS ||--o{ REQUESTS : submits
-    USERS ||--o{ APPROVALS : approves
-    VEHICLES ||--o{ REQUESTS : is_assigned_to
-    REQUESTS ||--o{ APPROVALS : has_history
+    USERS ||--o{ REQUESTS : "submits"
+    USERS ||--o{ APPROVALS : "approves"
+    VEHICLES ||--o{ REQUESTS : "is_assigned_to"
+    REQUESTS ||--o{ APPROVALS : "has_history"
 
     USERS {
         bigint id PK
@@ -25,3 +33,4 @@ erDiagram
         datetime start_date
         string status "Pending, Approved, Rejected"
     }
+```
