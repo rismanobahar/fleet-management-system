@@ -1,7 +1,5 @@
 # 🏭 Fleet Management System (Employee Service Vehicle Request System)
 
-3[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](YOUR_LICENSE_URL_HERE)
-[![Build Status](https://img.shields.io/badge/Status-Active-brightgreen)](YOUR_CI_STATUS_URL_HERE)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/nvtid-org/fleet-management-system/blob/main/LICENSE)
 [![Build Status](https://img.shields.io/badge/Status-Active-brightgreen)](https://github.com/nvtid-org/fleet-management-system/actions)
 
@@ -18,7 +16,6 @@ Follow these steps to get the project running locally for development:
 1. **Clone the Repository**
 ```bash
 git clone https://github.com/nvtid-org/fleet-management-system.git
-cd FLEET-MANAGEMENT-SYSTEM
 cd fleet-management-system
 ```
 
