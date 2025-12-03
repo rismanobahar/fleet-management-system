@@ -1,11 +1,13 @@
 # 🏭 Fleet Management System (Employee Service Vehicle Request System)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](YOUR_LICENSE_URL_HERE)
+3[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](YOUR_LICENSE_URL_HERE)
 [![Build Status](https://img.shields.io/badge/Status-Active-brightgreen)](YOUR_CI_STATUS_URL_HERE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/nvtid-org/fleet-management-system/blob/main/LICENSE)
+[![Build Status](https://img.shields.io/badge/Status-Active-brightgreen)](https://github.com/nvtid-org/fleet-management-system/actions)
 
 ## 💡 What It Does (The Elevator Pitch)
 
-This system helps the Quality Assurance (QA) team **initiate and log daily checks** before production runs. It digitizes the pre-production checklist process, ensuring consistency, accountability, and a full audit trail for all daily quality controls.
+This system streamlines the company vehicle rental process for employees and management. It provides a centralized platform where employees can easily request vehicles for business use, while allowing stakeholders to efficiently review, approve, or reject requests. This digitizes the entire booking workflow, ensuring transparent fleet allocation and accurate usage tracking without manual paperwork.
 
 ---
 
@@ -15,8 +17,9 @@ Follow these steps to get the project running locally for development:
 
 1. **Clone the Repository**
 ```bash
-git clone https://github.com/nvtid-org/FAI-system-mfg-new.git
-cd FAI-SYSTEM-MFG`
+git clone https://github.com/nvtid-org/fleet-management-system.git
+cd FLEET-MANAGEMENT-SYSTEM
+cd fleet-management-system
 ```
 
 2. **Install Dependencies:**
@@ -51,7 +54,7 @@ This project uses the following technology stack:
 * **Backend Framework:** Laravel (v12.26.4)
 * **Language:** PHP (v8.3.9)
 * **Database:** Microsoft SQL Server
-* **Frontend:** Blade Template
+* **Frontend:** React (via Inertia.js)
 * **Package Manager:** Composer (v2.8.3)
 
 ---
