@@ -28,7 +28,7 @@ erDiagram
 
     REQUESTS {
         bigint id PK
-        bigint user_id FK
+       caas bigint user_id FK
         bigint vehicle_id FK
         datetime start_date
         string status "Pending, Approved, Rejected"
