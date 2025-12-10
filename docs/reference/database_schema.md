@@ -7,30 +7,47 @@ Here is the structure of the Fleet Management System database.
 
 ```mermaid
 erDiagram
-    USERS ||--o{ REQUESTS : "submits"
-    USERS ||--o{ APPROVALS : "approves"
-    VEHICLES ||--o{ REQUESTS : "is_assigned_to"
-    REQUESTS ||--o{ APPROVALS : "has_history"
-
-    USERS {
-        bigint id PK
+    users {
+        bigint user_id PK "Custom PK"
+        string username "Unique Login ID (e.g. ADMIN01)"
         string name
-        string email
-        string role "Driver, Manager, Admin"
+        string email "Nullable"
+        string password
+        enum role "Admin, Staff, Stakeholder, Driver"
+        string driver_license_num "Nullable"
     }
 
-    VEHICLES {
-        bigint id PK
-        string plate_number
+    cars {
+        bigint id PK "Standard PK"
         string model
-        string status "Available, In Use, Maintenance"
+        string plate_number
+        string status
     }
 
-    REQUESTS {
-        bigint id PK
-       caas bigint user_id FK
-        bigint vehicle_id FK
-        datetime start_date
-        string status "Pending, Approved, Rejected"
+    trip_requests {
+        bigint request_id PK "Custom PK"
+        bigint staff_id FK "Ref: users.user_id"
+        bigint driver_id FK "Ref: users.user_id (Nullable)"
+        bigint approved_by FK "Ref: users.user_id (Nullable)"
+        bigint car_id FK "Ref: cars.id (Nullable)"
+        datetime start_date_time
+        datetime end_date_time
+        string destination_from
+        string destination_to
+        text reason
+        enum status "PENDING, APPROVED, REJECTED"
     }
+
+    %% RELATIONSHIPS
+    %% 1. The Requester (Staff)
+    users ||--o{ trip_requests : "requests (staff_id)"
+    
+    %% 2. The Driver (Driver)
+    users ||--o{ trip_requests : "drives (driver_id)"
+    
+    %% 3. The Approver (Stakeholder or Admin)
+    users ||--o{ trip_requests : "approves (approved_by)"
+
+    %% 4. The Car
+    cars ||--o{ trip_requests : "assigned to (car_id)"
 ```

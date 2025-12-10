@@ -15,9 +15,9 @@ return new class extends Migration
             // Primary Key and Timestamps
             $table->id('car_id');
             $table->timestamps();
-
+            
             // Car Details
-            $table->string('licence_plate', 20)->unique();
+            $table->string('license_plate', 20)->unique();
             $table->string('nvt_asset_code')->unique(); // NVT Asset Code
             $table->string('car_type', 50); // e.g SUV, Sedan
             $table->string('model', 100); // e.g Toyota Camry

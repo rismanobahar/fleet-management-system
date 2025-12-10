@@ -18,26 +18,20 @@ return new class extends Migration
             // --- Foreign Keys (Links to Users and Cars tables) ---
             // Staff ID (The Requester)
             $table->foreignId('staff_id')
-                  ->references('user_id')
-                  ->on('users')
                   ->comment('The ID of the Staff member making the request.')
-                  ->constrained('users');
+                  ->constrained('users', 'user_id');
             
             // Assigned Car ID (Nullable initially, populated after approval/availability check)
             $table->foreignId('car_id')
-                  ->nullable()
-                  ->references('car_id')
-                  ->on('users')
+                  ->nullable() // Car may not be assigned at request time
                   ->comment('The ID of the assigned vehicle.')
-                  ->constrained('cars');
+                  ->constrained('cars', 'car_id');
             
             // Assigned Driver ID (Nullable initially, populated after assignment)
             $table->foreignId('driver_id')
-                  ->nullable()
-                  ->references('user_id')
-                  ->on('users')
+                  ->nullable() // Driver may not be assigned at request time
                   ->comment('The ID of the assigned Driver.')
-                  ->constrained('users');
+                  ->constrained('users', 'user_id');
             // --- End Foreign Keys ---
 
             // --- Request Details (From Flowchart Step 1) ---
@@ -49,7 +43,7 @@ return new class extends Migration
             $table->text('maps_direction_url')->nullable(); // Link to directions
             $table->text('additional_notes')->nullable();
 
-            // --- Workflow Status Tracking ---
+            // --- Workflow Status Tracking --- 
             $table->enum('stakeholder_approval_status', ['PENDING', 'APPROVED', 'REJECTED',])
                   ->default('PENDING');
             $table->text('rejection_reason')->nullable();

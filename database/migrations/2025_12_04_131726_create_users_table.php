@@ -18,11 +18,12 @@ return new class extends Migration
 
             // User Identification
             $table->string('name', 100);
-            $table->string('email', 150)->unique();
+            $table->string('username', 8)->unique();
+            $table->string('email', 150)->nullable();
             $table->string('password'); // Storing hashed passwords
 
             // Role and Status
-            $table->enum('role', ['Staff', 'Stakeholder', 'Driver'])->default('Staff');
+            $table->enum('role', ['Staff', 'Stakeholder', 'Driver', 'Admin'])->default('Staff');
 
             // Driver-specific field (nullable for Staff/Stakeholder)
             $table->string('driver_license_num', 50)->nullable();
