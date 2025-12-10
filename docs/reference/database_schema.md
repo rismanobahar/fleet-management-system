@@ -13,7 +13,7 @@ erDiagram
     REQUESTS ||--o{ APPROVALS : "has_history"
 
     USERS {
-        bigint id PK
+        bigint user_id PK
         string name
         string email
         string role "Driver, Manager, Admin"
