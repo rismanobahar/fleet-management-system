@@ -20,6 +20,12 @@ return new class extends Migration
             $table->foreignId('staff_id')
                   ->comment('The ID of the Staff member making the request.')
                   ->constrained('users', 'user_id');
+
+            // The Approver that will tracks who clicked "Approve" or "Reject" on the request
+            $table->foreignId('approved_by')
+                  ->nullable() // Nullable until actioned
+                  ->comment('The ID of the Approver or Admin who approved/rejected the request.')
+                  ->constrained('users', 'user_id');
             
             // Assigned Car ID (Nullable initially, populated after approval/availability check)
             $table->foreignId('car_id')
