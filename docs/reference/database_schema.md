@@ -1,5 +1,5 @@
 #### 3. `docs/reference/database_schema.md`
-**Purpose:** Since you are using **Microsoft SQL Server**, specific column types and relationships are strict. Document them here.
+**Purpose:** Since you are using **Microsoft SQL Server**, specific column types and relationships are strict. Document them here. This code is generated using the github copilot
 
 # 🗄️ Database Schema
 
