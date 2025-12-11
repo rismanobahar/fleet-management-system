@@ -18,7 +18,7 @@ erDiagram
     }
 
     cars {
-        bigint id PK "Standard PK"
+        bigint car_id PK "Standard PK"
         nvarchar(100) model
         nvarchar(20) plate_number
         nvarchar(50) status
