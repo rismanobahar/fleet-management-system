@@ -20,7 +20,7 @@ erDiagram
     }
 
     cars {
-        bigint id PK "Standard PK"
+        bigint car_id PK "Standard PK"
         string(100) model
         string(20) plate_number "Unique"
         enum status "AVAILABLE, MAINTENANCE, IN_USE"
