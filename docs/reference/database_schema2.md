@@ -1,5 +1,5 @@
 #### 3. `docs/reference/database_schema.md`
-**Purpose:** Since you are using **Microsoft SQL Server**, specific column types and relationships are strict. Document them here.
+**Purpose:** Since you are using **Microsoft SQL Server**, specific column types and relationships are strict. Document them here. this code is generated using gemini AI
 
 # 🗄️ Database Schema
 
@@ -7,45 +7,59 @@ Here is the structure of the Fleet Management System database.
 
 ```mermaid
 erDiagram
-    USERS ||--o{ TRIP_REQUESTS : "requests"
-    USERS ||--o{ TRIP_REQUESTS : "assigned_driver"
-    CARS ||--o{ TRIP_REQUESTS : "is_assigned_to"
-
-    USERS {
-        bigint user_id PK
-        nvarchar(200) name
-        nvarchar(100) username
-        nvarchar(255) email
-        nvarchar(255) password
-        nvarchar(50) role "Driver, Manager, Admin, Staff"
+    users {
+        bigint user_id PK "Custom PK"
+        string(50) username "Unique Login ID (e.g. ADMIN01)"
+        string(100) name
+        string(150) email "Unique, Nullable"
+        string(255) password "Hashed"
+        enum role "Admin, Staff, Stakeholder, Driver"
+        string(50) driver_license_num "Nullable"
+        timestamp created_at
+        timestamp updated_at
     }
 
-    CARS {
-        bigint car_id PK
-        datetime2 created_at
-        nvarchar(50) license_plate
-        nvarchar(100) nvt_asset_code
-        nvarchar(50) car_type
-        nvarchar(100) model
-        bit is_available
+    cars {
+        bigint id PK "Standard PK"
+        string(100) model
+        string(20) plate_number "Unique"
+        enum status "AVAILABLE, MAINTENANCE, IN_USE"
+        timestamp created_at
+        timestamp updated_at
     }
 
-    TRIP_REQUESTS {
-        bigint request_id PK
-        datetime2 created_at
-        bigint staff_id FK
-        bigint car_id FK
-        bigint driver_id FK
-        datetime2 start_date_time
-        datetime2 end_date_time
-        nvarchar(max) reason
-        nvarchar(255) destination_from
-        nvarchar(255) destination_to
-        nvarchar(max) maps_direction_url
-        nvarchar(max) additional_notes
-        nvarchar(50) stakeholder_approval_status "Pending, Approved, Rejected"
-        nvarchar(max) rejection_reason
-        nvarchar(50) trip_status "Pending, Ongoing, Completed, Cancelled"
+    trip_requests {
+        bigint request_id PK "Custom PK"
+        bigint staff_id FK "Ref: users.user_id"
+        bigint driver_id FK "Ref: users.user_id (Nullable)"
+        bigint approved_by FK "Ref: users.user_id (Nullable)"
+        bigint car_id FK "Ref: cars.id (Nullable)"
+        datetime start_date_time
+        datetime end_date_time
+        string(255) destination_from
+        string(255) destination_to
+        text reason "MAX length"
+        text maps_direction_url "Nullable"
+        text additional_notes "Nullable"
+        enum stakeholder_approval_status "PENDING, APPROVED, REJECTED"
+        text rejection_reason "Nullable"
+        enum trip_status "WAITING, SCHEDULED, STARTED, COMPLETED, CANCELLED"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    %% RELATIONSHIPS
+    %% 1. The Requester (Staff)
+    users ||--o{ trip_requests : "requests (staff_id)"
+    
+    %% 2. The Driver (Driver)
+    users ||--o{ trip_requests : "drives (driver_id)"
+    
+    %% 3. The Approver (Stakeholder or Admin)
+    users ||--o{ trip_requests : "approves (approved_by)"
+
+    %% 4. The Car
+    cars ||--o{ trip_requests : "assigned to (car_id)"
     }
 ```
 
