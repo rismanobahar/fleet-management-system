@@ -27,7 +27,7 @@ return new class extends Migration
 
             // Driver-specific field (nullable for Staff/Stakeholder)
             $table->string('driver_license_num', 50)->nullable();
-            
+            $table->date('driver_license_expiry')->nullable();
         });
     }
 
