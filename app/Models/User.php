@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\TripRequest;
 
 class User extends Authenticatable
 {
@@ -52,13 +53,21 @@ class User extends Authenticatable
         ];
     }
 
+    // Returns trip requests created by this user (staff_id => users.user_id)
     public function tripsRequested(): HasMany
     {
         return $this->hasMany(TripRequest::class, 'staff_id', 'user_id');
     }
-    
-    public function tripsDriven(): HasMany
+
+    // Returns trips where this user is the assigned driver
+    public function tripsDriving(): HasMany
     {
         return $this->hasMany(TripRequest::class, 'driver_id', 'user_id');
+    }
+
+    // Returns trips where this user approved/rejected the request
+    public function tripsApproved(): HasMany
+    {
+        return $this->hasMany(TripRequest::class, 'approved_by', 'user_id');
     }
 }

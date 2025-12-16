@@ -1,6 +1,10 @@
 <?php
 
 // use App\Http\Controllers\ProfileController;
+
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CarController;
+use App\Http\Controllers\DriverController;
 use App\Http\Controllers\TripRequestController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -22,6 +26,18 @@ Route::get('/dashboard', function () {
 /*Profile Management Routes where only the logged in and verified user can access these routes*/
 Route::middleware(['auth', 'verified'])->group(function () {
 
+    // -- Car Routes --
+
+    Route::resource('cars', CarController::class)->only(['index', 'store', 'create', 'edit', 'update', 'destroy']);
+
+    // -- Driver Routes --
+
+    Route::resource('drivers', DriverController::class)->only(['index', 'store', 'create', 'edit', 'update', 'destroy']);
+
+    // -- Admin Routes --
+
+    Route::resource('admins', AdminController::class);
+
     // -- Trip Request Routes --
 
     // 1. List all trip requests
@@ -30,11 +46,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // 2. View a specific trip request
     Route::get('/trips/create', [TripRequestController::class, 'create'])->name('trips.create');
 
-    // 3. Store a new trip request
+    // 3. View a specific trip request
+    Route::get('/trips/{tripRequest}', [TripRequestController::class, 'show'])->name('trips.show');
+
+    // 4. Store a new trip request
     Route::post('/trips', [TripRequestController::class, 'store'])->name('trips.store');
 
-    // 4. Cancel a trip request
+    // 5. Update an existing trip request
+    Route::patch('/trips/{tripRequest}', [TripRequestController::class, 'update'])->name('trips.update');
+
+    // 6. Delete a trip request
     Route::delete('/trips/{tripRequest}', [TripRequestController::class, 'destroy'])->name('trips.destroy');
+
+    // 7. Approve a trip request
+    Route::patch('/trips/{tripRequest}/approve', [TripRequestController::class, 'approve'])->name('trips.approve');
+
+    // 8. Reject a trip request
+    Route::patch('/trips/{tripRequest}/reject', [TripRequestController::class, 'reject'])->name('trips.reject');
 });
 
 require __DIR__.'/auth.php';
