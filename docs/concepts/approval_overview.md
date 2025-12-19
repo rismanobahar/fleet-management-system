@@ -9,7 +9,7 @@ flowchart TD
     Manager([👔 Manager])
     Admin([🔧 Fleet Admin])
     System([🖥️ System/DB])
-
+    
     %% Steps
     Start((Start)) --> User
     User -->|1. Log In & Check Availability| Dashboard[View Dashboard]

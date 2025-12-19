@@ -50,7 +50,7 @@ return new class extends Migration
             $table->text('additional_notes')->nullable();
 
             // --- Workflow Status Tracking --- 
-            $table->enum('stakeholder_approval_status', ['PENDING', 'APPROVED', 'REJECTED',])
+            $table->enum('approver_approval_status', ['PENDING', 'APPROVED', 'REJECTED',])
                   ->default('PENDING');
             $table->text('rejection_reason')->nullable();
             $table->enum('trip_status', ['WAITING', 'SCHEDULED', 'STARTED', 'COMPLETED', 'CANCELLED'])

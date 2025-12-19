@@ -59,7 +59,7 @@ class TripRequestController extends Controller
         // We DO NOT let the user send 'staff_id' from the frontend (Security).
         $validated['staff_id'] = Auth::id();
         $validated['trip_status'] = 'WAITING';
-        $validated['stakeholder_approval_status'] = 'PENDING';
+        $validated['approver_approval_status'] = 'PENDING';
 
         // 3. Save to Database
         TripRequest::create($validated);
