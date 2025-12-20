@@ -9,22 +9,29 @@ use Inertia\Inertia;
 
 class TripRequestController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
-
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $trips = Auth::user()->tripsRequested()
-            ->with(['driver', 'car']) // Eager load driver and car relationships
-            ->latest('created_at') // Order by latest created_at
-            ->get();
-        
-        // Send data to the React component named 'Trips/Index'
+        // $trips = Auth::user()->tripsRequested()
+        //     ->with(['driver', 'vehicle']) // Eager load driver and vehicle relationships
+        //     ->latest('created_at') // Order by latest created_at
+        //     ->get();
+        //     // Send data to the React component named 'Trips/Index'
+        //     return Inertia::render('Trips/Index', [
+                
+        //     'trips' => $trips
+        // ]);
+
+        /** @var \App\Models\User $user */
+        $user = Auth::user();
+
+        $trips = $user->tripsRequested()
+        ->with(['driver', 'car'])
+        ->latest('created_at')
+        ->get();
+
         return Inertia::render('Trips/Index', [
             'trips' => $trips
         ]);

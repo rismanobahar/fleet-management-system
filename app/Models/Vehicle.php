@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Car extends Model
+class Vehicle extends Model
 {
     use HasFactory; // @use HasFactory<\Database\Factories\CarFactory> for factory support (if needed) 
 

@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('cars', function (Blueprint $table) {
+        Schema::create('vehicles', function (Blueprint $table) {
             // Primary Key and Timestamps
-            $table->id('car_id');
+            $table->id('vehicle_id');
             $table->timestamps();
             
-            // Car Details
+            // Vehicle Details
             $table->string('license_plate', 20)->unique();
             $table->string('nvt_asset_code')->unique(); // NVT Asset Code
             $table->string('car_type', 50); // e.g SUV, Sedan
@@ -33,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('cars');
+        Schema::dropIfExists('vehicles');
     }
 };

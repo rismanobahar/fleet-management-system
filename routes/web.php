@@ -3,7 +3,7 @@
 // use App\Http\Controllers\ProfileController;
 
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\CarController;
+use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\TripRequestController;
 use Illuminate\Foundation\Application;
@@ -26,9 +26,9 @@ Route::get('/dashboard', function () {
 /*Profile Management Routes where only the logged in and verified user can access these routes*/
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    // -- Car Routes --
+    // -- Vehicle Routes --
 
-    Route::resource('cars', CarController::class)->only(['index', 'store', 'create', 'edit', 'update', 'destroy']);
+    // Route::resource('vehicles', VehicleController::class)->only(['index', 'store', 'create', 'edit', 'update', 'destroy']);
 
     // -- Driver Routes --
 
@@ -63,6 +63,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // 8. Reject a trip request
     Route::patch('/trips/{tripRequest}/reject', [TripRequestController::class, 'reject'])->name('trips.reject');
+});
+
+/* Admin-only Vehicle Management Routes */      
+Route::middleware(['auth', 'role:Admin'])->group(function (){
+    // This creates all 7 CRUD routes (index, create, store, etc.)
+    Route::resource('vehicles', VehicleController::class);
 });
 
 require __DIR__.'/auth.php';
