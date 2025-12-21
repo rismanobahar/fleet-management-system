@@ -6,6 +6,7 @@ use App\Models\Driver;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules;
 use Illuminate\Validation\NestedRules;
 use Inertia\Inertia;
 
@@ -41,7 +42,7 @@ class AdminController extends Controller
             'name' => 'required|string|max:255',
             'username' => 'required|string|max:255|unique:users',
             'email' => 'required|string|email|max:255|unique:users',
-            'role' => 'required|in:Staff,Driver,Admin,Stakeholder',
+            'role' => 'required|in:Staff,Driver,Admin,Approver',
             // Optional for letting the admin set a password or auto-generate one
             'password' => ['required', Rules\Password::defaults()],
         ]);
@@ -61,8 +62,8 @@ class AdminController extends Controller
             Driver::create([
                 'user_id' => $user->user_id,
                 'license_number' => $request->driver_license_num ?? 'PENDING', 
-                // 'license_expiry_date' => now()->addYear(), // Default to 1 year from now
                 'status' => 'active',
+                // 'license_expiry_date' => now()->addYear(), // Default to 1 year from now
             ]);
         }
 

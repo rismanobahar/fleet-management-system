@@ -2,16 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Vehicle;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
-class CarController extends Controller
+class VehicleController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        //
+        // fetching all vehicles from the database
+        $vehicles = Vehicle::all();
+
+        // Render the React View
+        return Inertia::render('Admin/Vehicles/VehicleIndex', [
+            'vehicles' => $vehicles
+        ]);
     }
 
     /**
@@ -19,7 +27,7 @@ class CarController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('Admin/Vehicles/Create');
     }
 
     /**
@@ -27,7 +35,9 @@ class CarController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // Add validation in here later
+        Vehicle::create($request->all());
+        return redirect()->route('vehicles.index');
     }
 
     /**

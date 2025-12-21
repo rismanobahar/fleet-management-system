@@ -29,7 +29,7 @@ return new class extends Migration
             $table->rememberToken(); // For "Remember Me" functionality
 
             // Role and Status
-            $table->enum('role', ['Staff', 'Stakeholder', 'Driver', 'Admin'])->default('Staff');
+            $table->enum('role', ['Staff', 'Approver', 'Driver', 'Admin'])->default('Staff');
 
             // Driver-specific field (nullable for Staff/Stakeholder)
             $table->string('driver_license_num', 50)->nullable();

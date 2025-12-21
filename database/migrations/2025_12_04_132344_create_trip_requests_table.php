@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id('request_id');
             $table->timestamps();
 
-            // --- Foreign Keys (Links to Users and Cars tables) ---
+            // --- Foreign Keys (Links to Users and Vehicles tables) ---
             // Staff ID (The Requester)
             $table->foreignId('staff_id')
                   ->comment('The ID of the Staff member making the request.')
@@ -27,11 +27,11 @@ return new class extends Migration
                   ->comment('The ID of the Approver or Admin who approved/rejected the request.')
                   ->constrained('users', 'user_id');
             
-            // Assigned Car ID (Nullable initially, populated after approval/availability check)
-            $table->foreignId('car_id')
-                  ->nullable() // Car may not be assigned at request time
+            // Assigned Vehicle ID (Nullable initially, populated after approval/availability check)
+            $table->foreignId('vehicle_id')
+                  ->nullable() // Vehicle may not be assigned at request time
                   ->comment('The ID of the assigned vehicle.')
-                  ->constrained('cars', 'car_id');
+                  ->constrained('vehicles', 'vehicle_id');
             
             // Assigned Driver ID (Nullable initially, populated after assignment)
             $table->foreignId('driver_id')
@@ -43,14 +43,14 @@ return new class extends Migration
             // --- Request Details (From Flowchart Step 1) ---
             $table->dateTime('start_date_time');
             $table->dateTime('end_date_time');
-            $table->text('reason'); // Reason for car use
+            $table->text('reason'); // Reason for vehicle use
             $table->string('destination_from', 255);
             $table->string('destination_to', 255);
             $table->text('maps_direction_url')->nullable(); // Link to directions
             $table->text('additional_notes')->nullable();
 
             // --- Workflow Status Tracking --- 
-            $table->enum('stakeholder_approval_status', ['PENDING', 'APPROVED', 'REJECTED',])
+            $table->enum('approver_approval_status', ['PENDING', 'APPROVED', 'REJECTED',])
                   ->default('PENDING');
             $table->text('rejection_reason')->nullable();
             $table->enum('trip_status', ['WAITING', 'SCHEDULED', 'STARTED', 'COMPLETED', 'CANCELLED'])
