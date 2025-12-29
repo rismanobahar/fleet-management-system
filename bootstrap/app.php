@@ -16,7 +16,11 @@ return Application::configure(basePath: dirname(__DIR__))
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
         ]);
 
-        //
+        // Add Spatie Role and Permission Middleware Aliases
+        $middleware->alias([
+            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class, // Add this line for role middleware alias. so you can use 'role' in route middleware
+            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class, // Add this line for permission middleware alias so you can use 'permission' in route middleware
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

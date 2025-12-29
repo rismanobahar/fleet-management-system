@@ -65,7 +65,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/trips/{tripRequest}/reject', [TripRequestController::class, 'reject'])->name('trips.reject');
 });
 
-/* Admin-only Vehicle Management Routes */      
+/* Admin-only Vehicle Management Routes */
 Route::middleware(['auth', 'role:Admin'])->group(function (){
     // This creates all 7 CRUD routes (index, create, store, etc.)
     Route::resource('vehicles', VehicleController::class);
